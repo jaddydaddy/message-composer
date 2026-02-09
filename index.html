@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Message Composer - AI Consulting Outreach</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0a0a0f;
+            --bg-card: #12121a;
+            --bg-input: #1a1a25;
+            --violet: #a78bfa;
+            --violet-dim: #7c3aed;
+            --text: #e4e4e7;
+            --text-dim: #71717a;
+            --success: #22c55e;
+            --border: #27272a;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        h1 span {
+            background: linear-gradient(135deg, var(--violet), #c4b5fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            color: var(--text-dim);
+            font-size: 1rem;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 900px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            height: fit-content;
+        }
+
+        .sidebar h2 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-dim);
+            margin-bottom: 1rem;
+        }
+
+        .input-group {
+            margin-bottom: 1rem;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            margin-bottom: 0.4rem;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 0.6rem 0.8rem;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 0.9rem;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: var(--violet);
+        }
+
+        /* Main content */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        /* Stage selector */
+        .stage-selector {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .stage-btn {
+            padding: 0.6rem 1rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-dim);
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+
+        .stage-btn:hover {
+            border-color: var(--violet-dim);
+            color: var(--text);
+        }
+
+        .stage-btn.active {
+            background: var(--violet);
+            border-color: var(--violet);
+            color: white;
+        }
+
+        .stage-btn .emoji {
+            margin-right: 0.4rem;
+        }
+
+        /* Format tabs */
+        .format-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .format-tab {
+            padding: 0.5rem 1rem;
+            background: transparent;
+            border: none;
+            color: var(--text-dim);
+            cursor: pointer;
+            font-size: 0.9rem;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .format-tab:hover {
+            color: var(--text);
+        }
+
+        .format-tab.active {
+            color: var(--violet);
+            border-bottom-color: var(--violet);
+        }
+
+        /* Template card */
+        .template-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+        }
+
+        .template-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .template-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .template-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .btn-primary {
+            background: var(--violet);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--violet-dim);
+        }
+
+        .btn-secondary {
+            background: var(--bg-input);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--violet-dim);
+        }
+
+        /* Subject line */
+        .subject-line {
+            padding: 0.8rem;
+            background: var(--bg-input);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border-left: 3px solid var(--violet);
+        }
+
+        .subject-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-bottom: 0.3rem;
+        }
+
+        .subject-text {
+            font-weight: 500;
+        }
+
+        /* Message body */
+        .message-body {
+            background: var(--bg-input);
+            border-radius: 8px;
+            padding: 1rem;
+            min-height: 200px;
+            white-space: pre-wrap;
+            line-height: 1.8;
+            border: 1px solid var(--border);
+        }
+
+        .message-body .placeholder {
+            background: rgba(167, 139, 250, 0.2);
+            color: var(--violet);
+            padding: 0 0.3rem;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        /* Copy toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--success);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 500;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Keyboard shortcuts */
+        .shortcuts {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .shortcuts h3 {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            margin-bottom: 0.5rem;
+        }
+
+        .shortcut {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            margin-bottom: 0.3rem;
+        }
+
+        .key {
+            background: var(--bg-input);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.75rem;
+        }
+
+        /* Tips section */
+        .tips {
+            background: rgba(167, 139, 250, 0.1);
+            border: 1px solid rgba(167, 139, 250, 0.2);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        .tips h4 {
+            color: var(--violet);
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .tips ul {
+            list-style: none;
+            font-size: 0.85rem;
+            color: var(--text-dim);
+        }
+
+        .tips li {
+            margin-bottom: 0.3rem;
+        }
+
+        .tips li::before {
+            content: "→";
+            margin-right: 0.5rem;
+            color: var(--violet);
+        }
+
+        /* Custom template editor */
+        .custom-editor {
+            display: none;
+        }
+
+        .custom-editor.active {
+            display: block;
+        }
+
+        .custom-editor textarea {
+            width: 100%;
+            min-height: 200px;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 0.9rem;
+            resize: vertical;
+        }
+
+        .custom-editor textarea:focus {
+            outline: none;
+            border-color: var(--violet);
+        }
+
+        /* Stats bar */
+        .stats-bar {
+            display: flex;
+            gap: 2rem;
+            padding: 1rem;
+            background: var(--bg-card);
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            margin-bottom: 1rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--violet);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .stats-bar {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+
+            .stat {
+                flex: 1;
+                min-width: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>✉️ <span>Message Composer</span></h1>
+            <p class="subtitle">AI Consulting Outreach Templates • Built by Iris 🌙</p>
+        </header>
+
+        <div class="stats-bar">
+            <div class="stat">
+                <div class="stat-value">7</div>
+                <div class="stat-label">Pipeline Stages</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">3</div>
+                <div class="stat-label">Formats</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">21</div>
+                <div class="stat-label">Templates</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="messagesCopied">0</div>
+                <div class="stat-label">Copied</div>
+            </div>
+        </div>
+
+        <div class="main-grid">
+            <aside class="sidebar">
+                <h2>📝 Fill Details</h2>
+                
+                <div class="input-group">
+                    <label>Contact Name</label>
+                    <input type="text" id="contactName" placeholder="Sarah">
+                </div>
+
+                <div class="input-group">
+                    <label>Business Name</label>
+                    <input type="text" id="businessName" placeholder="Adelaide Mortgages">
+                </div>
+
+                <div class="input-group">
+                    <label>Industry</label>
+                    <select id="industry">
+                        <option value="mortgage/finance">Mortgage / Finance</option>
+                        <option value="medical/healthcare">Medical / Healthcare</option>
+                        <option value="real estate">Real Estate</option>
+                        <option value="trades/construction">Trades / Construction</option>
+                        <option value="legal">Legal</option>
+                        <option value="hospitality">Hospitality</option>
+                        <option value="retail">Retail</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Your Name</label>
+                    <input type="text" id="yourName" placeholder="Jad" value="Jad">
+                </div>
+
+                <div class="input-group">
+                    <label>Your Role</label>
+                    <input type="text" id="yourRole" placeholder="AI Consultant" value="AI Consultant">
+                </div>
+
+                <div class="input-group">
+                    <label>Demo URL (optional)</label>
+                    <input type="text" id="demoUrl" placeholder="https://...">
+                </div>
+
+                <div class="shortcuts">
+                    <h3>⌨️ Shortcuts</h3>
+                    <div class="shortcut"><span class="key">C</span> Copy message</div>
+                    <div class="shortcut"><span class="key">1-7</span> Switch stage</div>
+                    <div class="shortcut"><span class="key">E/L/S</span> Email/LinkedIn/SMS</div>
+                </div>
+
+                <div class="tips">
+                    <h4>💡 Pro Tips</h4>
+                    <ul>
+                        <li>Personalize the first line</li>
+                        <li>Keep LinkedIn under 300 chars</li>
+                        <li>SMS should be &lt; 160 chars</li>
+                        <li>Follow up within 3 days</li>
+                    </ul>
+                </div>
+            </aside>
+
+            <main class="main-content">
+                <div class="stage-selector">
+                    <button class="stage-btn active" data-stage="initial">
+                        <span class="emoji">🆕</span>Initial Outreach
+                    </button>
+                    <button class="stage-btn" data-stage="followup">
+                        <span class="emoji">🔄</span>Follow-up
+                    </button>
+                    <button class="stage-btn" data-stage="meeting">
+                        <span class="emoji">📅</span>Meeting Request
+                    </button>
+                    <button class="stage-btn" data-stage="thankyou">
+                        <span class="emoji">🙏</span>Post-Meeting
+                    </button>
+                    <button class="stage-btn" data-stage="proposal">
+                        <span class="emoji">📝</span>Send Proposal
+                    </button>
+                    <button class="stage-btn" data-stage="propfollowup">
+                        <span class="emoji">⏰</span>Proposal Follow-up
+                    </button>
+                    <button class="stage-btn" data-stage="close">
+                        <span class="emoji">🎉</span>Close/Win
+                    </button>
+                </div>
+
+                <div class="template-card">
+                    <div class="template-header">
+                        <span class="template-title" id="templateTitle">Initial Outreach</span>
+                        <div class="template-actions">
+                            <button class="btn btn-secondary" id="editBtn">✏️ Edit</button>
+                            <button class="btn btn-primary" id="copyBtn">📋 Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="format-tabs">
+                        <button class="format-tab active" data-format="email">📧 Email</button>
+                        <button class="format-tab" data-format="linkedin">💼 LinkedIn</button>
+                        <button class="format-tab" data-format="sms">💬 SMS/WhatsApp</button>
+                    </div>
+
+                    <div class="subject-line" id="subjectLine">
+                        <div class="subject-label">Subject Line</div>
+                        <div class="subject-text" id="subjectText">Quick question about {BUSINESS}</div>
+                    </div>
+
+                    <div class="message-body" id="messageBody">
+                        Loading template...
+                    </div>
+
+                    <div class="custom-editor" id="customEditor">
+                        <textarea id="customTemplate" placeholder="Write your custom template here...
+
+Use these placeholders:
+{NAME} - Contact name
+{BUSINESS} - Business name
+{INDUSTRY} - Industry type
+{YOUR_NAME} - Your name
+{YOUR_ROLE} - Your role
+{DEMO_URL} - Demo link"></textarea>
+                        <div style="margin-top: 0.5rem; display: flex; gap: 0.5rem;">
+                            <button class="btn btn-primary" id="saveCustomBtn">💾 Save & Preview</button>
+                            <button class="btn btn-secondary" id="cancelEditBtn">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">✓ Copied to clipboard!</div>
+
+    <script>
+        // Templates database
+        const templates = {
+            initial: {
+                title: "Initial Outreach",
+                email: {
+                    subject: "Quick question about {BUSINESS}",
+                    body: `Hi {NAME},
+
+I came across {BUSINESS} and was impressed by what you're doing in the {INDUSTRY} space.
+
+Quick question — how much time does your team spend handling routine inquiries? Things like appointment scheduling, common questions, or initial client queries?
+
+I help {INDUSTRY} businesses automate these conversations with AI assistants that work 24/7. My clients typically save 15-20 hours per week while improving response times.
+
+Would you be open to a quick 15-minute call to see if this could help {BUSINESS}? I can also show you a live demo built specifically for {INDUSTRY}.
+
+Best,
+{YOUR_NAME}
+{YOUR_ROLE}`
+                },
+                linkedin: {
+                    subject: "",
+                    body: `Hi {NAME}! 👋
+
+Saw {BUSINESS} — impressive work in {INDUSTRY}.
+
+Quick q: how much time does your team spend on routine inquiries?
+
+I help businesses like yours automate those conversations with AI. Clients typically save 15-20 hrs/week.
+
+Happy to show you a quick demo if interested!`
+                },
+                sms: {
+                    subject: "",
+                    body: `Hi {NAME}, I'm {YOUR_NAME}. Came across {BUSINESS} — do you ever wish you could automate routine customer inquiries? I help {INDUSTRY} businesses do exactly that. Happy to chat if you're curious!`
+                }
+            },
+            followup: {
+                title: "Follow-up (No Response)",
+                email: {
+                    subject: "Re: Quick question about {BUSINESS}",
+                    body: `Hi {NAME},
+
+Just floating this back up in case it got buried — I know {INDUSTRY} folks are busy!
+
+I mentioned AI assistants that handle routine inquiries 24/7. One quick stat: businesses using these typically see response times drop from hours to seconds.
+
+Would a 15-minute demo be worth your time? I can show you exactly what this looks like for {INDUSTRY}.
+
+No pressure either way — just didn't want you to miss something that could save {BUSINESS} significant time.
+
+Cheers,
+{YOUR_NAME}`
+                },
+                linkedin: {
+                    subject: "",
+                    body: `Hey {NAME}, just bumping my earlier message!
+
+I know you're busy — just wanted to make sure you saw my note about AI assistants for {INDUSTRY} businesses.
+
+Worth a 15-min chat? Happy to show a quick demo. No pressure! 🙂`
+                },
+                sms: {
+                    subject: "",
+                    body: `Hi {NAME}, following up on my message about AI assistants for {BUSINESS}. Happy to answer any questions or show a quick demo. No pressure! - {YOUR_NAME}`
+                }
+            },
+            meeting: {
+                title: "Meeting Request",
+                email: {
+                    subject: "15 min call this week? - AI demo for {BUSINESS}",
+                    body: `Hi {NAME},
+
+Thanks for your interest! I'd love to show you how AI assistants work for {INDUSTRY} businesses.
+
+Here's what we'd cover in 15 minutes:
+• Live demo customized for {INDUSTRY}
+• How it integrates with your existing workflow
+• ROI calculator based on your inquiry volume
+• Q&A
+
+I'm flexible this week. Would any of these work?
+• [Day/Time option 1]
+• [Day/Time option 2]
+• [Day/Time option 3]
+
+Or feel free to grab a time that suits: [your calendar link]
+
+Looking forward to it!
+
+{YOUR_NAME}`
+                },
+                linkedin: {
+                    subject: "",
+                    body: `Great to connect, {NAME}!
+
+How about a quick 15-min call this week? I'll show you a live demo for {INDUSTRY} and we can chat about how it'd work for {BUSINESS}.
+
+What day works best for you?`
+                },
+                sms: {
+                    subject: "",
+                    body: `Hi {NAME}! When works for a quick 15-min call? I'll show you the {INDUSTRY} AI demo and answer any questions. - {YOUR_NAME}`
+                }
+            },
+            thankyou: {
+                title: "Post-Meeting Thank You",
+                email: {
+                    subject: "Great chatting, {NAME}! Next steps for {BUSINESS}",
+                    body: `Hi {NAME},
+
+Thanks for taking the time to chat today! It was great learning more about {BUSINESS} and the challenges you're facing with [specific challenge discussed].
+
+As promised, here's what we covered:
+• [Key point 1]
+• [Key point 2]
+• [Key point 3]
+
+Next steps:
+1. I'll send over a detailed proposal by [date]
+2. [Any other agreed actions]
+
+In the meantime, feel free to play with the demo: {DEMO_URL}
+
+Any questions, just shout!
+
+{YOUR_NAME}`
+                },
+                linkedin: {
+                    subject: "",
+                    body: `Great chat today, {NAME}! 🙌
+
+Really enjoyed learning about {BUSINESS}. I'll have that proposal over to you by [date].
+
+Feel free to ping me if any questions come up!`
+                },
+                sms: {
+                    subject: "",
+                    body: `Thanks for the chat, {NAME}! I'll send the proposal over by [date]. In the meantime, here's the demo: {DEMO_URL}. Any Qs, just text! - {YOUR_NAME}`
+                }
+            },
+            proposal: {
+                title: "Send Proposal",
+                email: {
+                    subject: "Proposal for {BUSINESS} - AI Assistant",
+                    body: `Hi {NAME},
+
+As promised, please find attached the proposal for {BUSINESS}'s AI assistant solution.
+
+Quick summary:
+• Setup: Custom-built AI trained on your {INDUSTRY} workflows
+• Timeline: [X weeks] from kickoff to launch
+• Investment: [price/range]
+• ROI: Based on our chat, you could save [X hours/week]
+
+The proposal covers everything in detail, including:
+- Full scope of work
+- Implementation timeline
+- Training and support
+- Pricing breakdown
+
+I'm confident this will make a real difference for {BUSINESS}. Happy to hop on a quick call to walk through any questions.
+
+What do you think?
+
+{YOUR_NAME}`
+                },
+                linkedin: {
+                    subject: "",
+                    body: `Hi {NAME}! Just sent the proposal to your email 📧
+
+Quick summary: [X weeks] setup, projected [X hrs/week] saved.
+
+Let me know if you have any questions — happy to chat through it!`
+                },
+                sms: {
+                    subject: "",
+                    body: `Hi {NAME}, just emailed the proposal for {BUSINESS}! Let me know if you have any questions. - {YOUR_NAME}`
+                }
+            },
+            propfollowup: {
+                title: "Proposal Follow-up",
+                email: {
+                    subject: "Re: Proposal for {BUSINESS} - Any questions?",
+                    body: `Hi {NAME},
+
+Just checking in on the proposal I sent over for {BUSINESS}.
+
+I know decisions like this take time, especially when you're busy running a {INDUSTRY} business. Totally get it.
+
+A few things that might help:
+• Happy to jump on a quick call to answer any questions
+• Can adjust the scope if you want to start smaller
+• Our clients typically see ROI within the first month
+
+Is there anything holding you back that I can address?
+
+No pressure — just want to make sure you have everything you need to make the right decision for {BUSINESS}.
+
+{YOUR_NAME}`
+                },
+                linkedin: {
+                    subject: "",
+                    body: `Hey {NAME}, just floating up the proposal I sent!
+
+Any questions I can answer? Happy to chat through any concerns or adjust the scope if needed.
+
+Let me know what you're thinking! 🙂`
+                },
+                sms: {
+                    subject: "",
+                    body: `Hi {NAME}, checking in on the proposal! Any questions I can answer? Happy to chat. - {YOUR_NAME}`
+                }
+            },
+            close: {
+                title: "Close / Win",
+                email: {
+                    subject: "Welcome aboard, {NAME}! 🎉 Let's get started",
+                    body: `Hi {NAME},
+
+This is exciting — welcome to the family! 🎉
+
+I'm thrilled to be working with {BUSINESS} on this. We're going to build something great together.
+
+Here's what happens next:
+
+1. **Kickoff Call** — Let's schedule a 30-min call to align on everything. I'll send a calendar invite.
+
+2. **Onboarding Doc** — You'll receive a quick questionnaire to help me understand your workflows.
+
+3. **Build Phase** — I'll start building your custom AI assistant (typically [X days]).
+
+4. **Testing** — You'll get to test and provide feedback before we go live.
+
+5. **Launch!** — We flip the switch and your AI starts working 24/7.
+
+Can you let me know a good time for the kickoff call this week?
+
+So pumped to get started!
+
+{YOUR_NAME}`
+                },
+                linkedin: {
+                    subject: "",
+                    body: `{NAME}! Let's GO! 🎉
+
+So excited to work with {BUSINESS}. I'll send over the kickoff details shortly.
+
+This is gonna be great!`
+                },
+                sms: {
+                    subject: "",
+                    body: `{NAME}! 🎉 Welcome aboard! I'll send kickoff details to your email. Can't wait to build this for {BUSINESS}! - {YOUR_NAME}`
+                }
+            }
+        };
+
+        // State
+        let currentStage = 'initial';
+        let currentFormat = 'email';
+        let isEditing = false;
+        let customTemplates = JSON.parse(localStorage.getItem('customTemplates') || '{}');
+        let messagesCopied = parseInt(localStorage.getItem('messagesCopied') || '0');
+
+        // DOM elements
+        const stageButtons = document.querySelectorAll('.stage-btn');
+        const formatTabs = document.querySelectorAll('.format-tab');
+        const templateTitle = document.getElementById('templateTitle');
+        const subjectLine = document.getElementById('subjectLine');
+        const subjectText = document.getElementById('subjectText');
+        const messageBody = document.getElementById('messageBody');
+        const copyBtn = document.getElementById('copyBtn');
+        const editBtn = document.getElementById('editBtn');
+        const customEditor = document.getElementById('customEditor');
+        const customTemplate = document.getElementById('customTemplate');
+        const saveCustomBtn = document.getElementById('saveCustomBtn');
+        const cancelEditBtn = document.getElementById('cancelEditBtn');
+        const toast = document.getElementById('toast');
+        const messagesCopiedEl = document.getElementById('messagesCopied');
+
+        // Input elements
+        const inputs = {
+            contactName: document.getElementById('contactName'),
+            businessName: document.getElementById('businessName'),
+            industry: document.getElementById('industry'),
+            yourName: document.getElementById('yourName'),
+            yourRole: document.getElementById('yourRole'),
+            demoUrl: document.getElementById('demoUrl')
+        };
+
+        // Initialize
+        messagesCopiedEl.textContent = messagesCopied;
+        updateTemplate();
+
+        // Event listeners
+        stageButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                stageButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentStage = btn.dataset.stage;
+                isEditing = false;
+                customEditor.classList.remove('active');
+                messageBody.style.display = 'block';
+                editBtn.textContent = '✏️ Edit';
+                updateTemplate();
+            });
+        });
+
+        formatTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                formatTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                currentFormat = tab.dataset.format;
+                isEditing = false;
+                customEditor.classList.remove('active');
+                messageBody.style.display = 'block';
+                editBtn.textContent = '✏️ Edit';
+                updateTemplate();
+            });
+        });
+
+        Object.values(inputs).forEach(input => {
+            input.addEventListener('input', updateTemplate);
+        });
+
+        copyBtn.addEventListener('click', copyMessage);
+
+        editBtn.addEventListener('click', () => {
+            if (isEditing) {
+                isEditing = false;
+                customEditor.classList.remove('active');
+                messageBody.style.display = 'block';
+                editBtn.textContent = '✏️ Edit';
+            } else {
+                isEditing = true;
+                const template = getTemplate();
+                customTemplate.value = template.body;
+                customEditor.classList.add('active');
+                messageBody.style.display = 'none';
+                editBtn.textContent = '❌ Cancel';
+            }
+        });
+
+        saveCustomBtn.addEventListener('click', () => {
+            const key = `${currentStage}_${currentFormat}`;
+            customTemplates[key] = customTemplate.value;
+            localStorage.setItem('customTemplates', JSON.stringify(customTemplates));
+            isEditing = false;
+            customEditor.classList.remove('active');
+            messageBody.style.display = 'block';
+            editBtn.textContent = '✏️ Edit';
+            updateTemplate();
+            showToast('✓ Template saved!');
+        });
+
+        cancelEditBtn.addEventListener('click', () => {
+            isEditing = false;
+            customEditor.classList.remove('active');
+            messageBody.style.display = 'block';
+            editBtn.textContent = '✏️ Edit';
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+            const key = e.key.toLowerCase();
+            
+            if (key === 'c') {
+                copyMessage();
+            } else if (key === 'e') {
+                formatTabs[0].click();
+            } else if (key === 'l') {
+                formatTabs[1].click();
+            } else if (key === 's') {
+                formatTabs[2].click();
+            } else if (key >= '1' && key <= '7') {
+                stageButtons[parseInt(key) - 1]?.click();
+            }
+        });
+
+        function getTemplate() {
+            const key = `${currentStage}_${currentFormat}`;
+            if (customTemplates[key]) {
+                return { body: customTemplates[key], subject: templates[currentStage][currentFormat].subject };
+            }
+            return templates[currentStage][currentFormat];
+        }
+
+        function replacePlaceholders(text) {
+            return text
+                .replace(/{NAME}/g, inputs.contactName.value || '{NAME}')
+                .replace(/{BUSINESS}/g, inputs.businessName.value || '{BUSINESS}')
+                .replace(/{INDUSTRY}/g, inputs.industry.value || '{INDUSTRY}')
+                .replace(/{YOUR_NAME}/g, inputs.yourName.value || '{YOUR_NAME}')
+                .replace(/{YOUR_ROLE}/g, inputs.yourRole.value || '{YOUR_ROLE}')
+                .replace(/{DEMO_URL}/g, inputs.demoUrl.value || '{DEMO_URL}');
+        }
+
+        function highlightPlaceholders(text) {
+            return text.replace(/\{([A-Z_]+)\}/g, '<span class="placeholder">{$1}</span>');
+        }
+
+        function updateTemplate() {
+            const template = getTemplate();
+            templateTitle.textContent = templates[currentStage].title;
+
+            // Subject line (only for email)
+            if (currentFormat === 'email' && template.subject) {
+                subjectLine.style.display = 'block';
+                subjectText.innerHTML = highlightPlaceholders(replacePlaceholders(template.subject));
+            } else {
+                subjectLine.style.display = 'none';
+            }
+
+            // Body
+            const processed = replacePlaceholders(template.body);
+            messageBody.innerHTML = highlightPlaceholders(processed);
+        }
+
+        function copyMessage() {
+            const template = getTemplate();
+            let textToCopy = replacePlaceholders(template.body);
+            
+            // For email, include subject
+            if (currentFormat === 'email' && template.subject) {
+                const subject = replacePlaceholders(template.subject);
+                textToCopy = `Subject: ${subject}\n\n${textToCopy}`;
+            }
+
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                messagesCopied++;
+                localStorage.setItem('messagesCopied', messagesCopied);
+                messagesCopiedEl.textContent = messagesCopied;
+                showToast('✓ Copied to clipboard!');
+            });
+        }
+
+        function showToast(message) {
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2000);
+        }
+    </script>
+</body>
+</html>
